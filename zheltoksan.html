@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Желтоқсан желі — Тәуелсіздік күніне арналған сахна</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --text:#f4f1ff;
+  --muted:#c9c3e6;
+  --glass:rgba(255,255,255,.08);
+  --glass-b:rgba(255,255,255,.16);
+  --accent:#ffd27a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans',system-ui,sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  background:linear-gradient(120deg,#0b1030,#1b1560,#3a1457,#0e3b6b,#0b1030,#4a1240,#12356b);
+  background-size:400% 400%;
+  animation:flow 22s ease infinite;
+  overflow-x:hidden;
+  line-height:1.65;
+}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* floating glowing blobs */
+.aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;will-change:transform}
+.b1{width:55vmax;height:55vmax;background:#5b3df5;top:-15vmax;left:-12vmax;animation:m1 26s ease-in-out infinite alternate}
+.b2{width:45vmax;height:45vmax;background:#e8366d;bottom:-18vmax;right:-10vmax;animation:m2 30s ease-in-out infinite alternate}
+.b3{width:40vmax;height:40vmax;background:#18b6e8;top:30%;left:35%;animation:m3 34s ease-in-out infinite alternate;opacity:.4}
+.b4{width:30vmax;height:30vmax;background:#ffb347;bottom:10%;left:-8vmax;animation:m4 28s ease-in-out infinite alternate;opacity:.28}
+@keyframes m1{to{transform:translate(30vmax,22vmax) scale(1.2)}}
+@keyframes m2{to{transform:translate(-32vmax,-20vmax) scale(.85)}}
+@keyframes m3{to{transform:translate(-26vmax,18vmax) scale(1.3)}}
+@keyframes m4{to{transform:translate(40vmax,-25vmax) scale(1.1)}}
+
+/* wind streaks */
+.wind{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.wind i{position:absolute;left:-40%;height:2px;width:40%;border-radius:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  opacity:0;animation:gust linear infinite}
+@keyframes gust{0%{transform:translateX(0);opacity:0}15%{opacity:.8}100%{transform:translateX(380%);opacity:0}}
+
+canvas#snow{position:fixed;inset:0;z-index:1;pointer-events:none}
+
+main,header.hero,footer,.toolbar{position:relative;z-index:2}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:60px 22px 110px;
+}
+.badge{
+  display:inline-block;padding:8px 22px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);
+  letter-spacing:.28em;text-transform:uppercase;font-size:.75rem;color:var(--muted);
+  animation:rise 1.2s ease both;
+}
+.hero h1{
+  font-family:'Noto Serif',serif;font-weight:700;
+  font-size:clamp(3rem,11vw,8.5rem);line-height:1.02;margin:28px 0 18px;
+  background:linear-gradient(90deg,#fff,#ffd8a8,#ff9ec4,#9fd8ff,#fff);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 9s linear infinite,rise 1.4s .15s ease both;
+  filter:drop-shadow(0 8px 40px rgba(130,100,255,.45));
+}
+@keyframes shine{to{background-position:300% 0}}
+.hero p.sub{
+  font-family:'Noto Serif',serif;font-style:italic;font-size:clamp(1.05rem,2.4vw,1.5rem);
+  color:var(--muted);max-width:720px;animation:rise 1.4s .35s ease both;
+}
+.date-line{margin-top:34px;font-size:.95rem;color:var(--accent);letter-spacing:.2em;animation:rise 1.4s .55s ease both}
+.scroll{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+  width:26px;height:44px;border:2px solid rgba(255,255,255,.5);border-radius:16px;
+}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:dot 1.8s infinite}
+@keyframes dot{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* LAYOUT */
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+section{padding:70px 0}
+.card{
+  background:var(--glass);border:1px solid var(--glass-b);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-radius:28px;padding:34px;box-shadow:0 20px 60px rgba(0,0,0,.28);
+}
+.sec-title{
+  font-family:'Noto Serif',serif;font-size:clamp(1.8rem,4.5vw,2.8rem);text-align:center;margin-bottom:10px;
+}
+.sec-kicker{text-align:center;color:var(--accent);letter-spacing:.3em;font-size:.75rem;text-transform:uppercase;margin-bottom:10px}
+.ornament{display:block;margin:12px auto 38px;width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+
+/* CAST */
+.place{text-align:center;font-family:'Noto Serif',serif;font-style:italic;font-size:1.15rem;color:var(--muted);margin-bottom:30px}
+.place b{color:#fff;font-style:normal}
+.cast-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cast-grid h3{grid-column:1/-1;font-family:'Noto Serif',serif;font-size:1.1rem;color:var(--accent);margin-top:8px}
+.person{
+  padding:16px 12px;border-radius:18px;text-align:center;font-weight:500;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  transition:transform .35s,background .35s,box-shadow .35s;
+}
+.person:hover{transform:translateY(-6px);background:rgba(255,255,255,.14);box-shadow:0 14px 30px rgba(0,0,0,.3)}
+.person span{display:block;width:12px;height:12px;border-radius:50%;margin:0 auto 8px;box-shadow:0 0 16px currentColor;background:currentColor}
+
+/* TOOLBAR (rehearsal) */
+.toolbar{
+  position:sticky;top:0;z-index:20;padding:12px 14px;
+  background:rgba(10,10,40,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;
+}
+.toolbar .lbl{font-size:.78rem;color:var(--muted);margin-right:6px}
+.chip{
+  cursor:pointer;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);
+  color:#fff;padding:6px 14px;border-radius:999px;font:500 .82rem 'Noto Sans',sans-serif;
+  transition:all .25s;
+}
+.chip:hover{background:rgba(255,255,255,.2)}
+.chip.on{background:#fff;color:#1a1450;box-shadow:0 0 18px rgba(255,255,255,.6)}
+
+/* DIALOGUE */
+.scene-head{text-align:center;margin:70px 0 30px}
+.scene-head .num{font-family:'Noto Serif',serif;font-size:3.4rem;line-height:1;color:rgba(255,255,255,.18)}
+.scene-head h3{font-family:'Noto Serif',serif;font-size:1.7rem;margin-top:-8px}
+.line{
+  display:flex;gap:14px;align-items:flex-start;margin:16px 0;
+  opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease,filter .4s;
+}
+.line.show{opacity:1;transform:none}
+.line .who{
+  flex:0 0 auto;min-width:92px;text-align:center;padding:6px 12px;border-radius:999px;
+  font-weight:600;font-size:.85rem;color:#14102e;background:var(--c);
+  box-shadow:0 0 22px -2px var(--c);margin-top:6px;
+}
+.line .says{
+  background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(12px);
+  padding:14px 20px;border-radius:6px 22px 22px 22px;font-size:1.06rem;
+  border-left:3px solid var(--c);
+  transition:box-shadow .3s,background .3s;
+}
+.line:hover .says{background:rgba(255,255,255,.14)}
+body.rehearse .line:not(.mine){filter:blur(2.5px) saturate(.4);opacity:.35!important}
+body.rehearse .line.mine .says{background:rgba(255,255,255,.2);box-shadow:0 0 30px -4px var(--c)}
+.stage{
+  text-align:center;font-family:'Noto Serif',serif;font-style:italic;color:var(--accent);
+  margin:34px 0;opacity:0;transform:translateY(20px);transition:all .9s;
+}
+.stage.show{opacity:1;transform:none}
+
+/* SILENCE */
+.silence{text-align:center}
+.orb-wrap{position:relative;width:240px;height:240px;margin:26px auto}
+.orb{
+  position:absolute;inset:30px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#b9a8ff 35%,#5b3df5 70%,#1a1450);
+  box-shadow:0 0 60px rgba(160,130,255,.8),0 0 140px rgba(120,90,255,.5);
+  animation:breathe 6s ease-in-out infinite;
+}
+@keyframes breathe{50%{transform:scale(1.12);box-shadow:0 0 90px rgba(180,150,255,.9),0 0 190px rgba(120,90,255,.6)}}
+.ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:rgba(255,255,255,.15)}
+.ring .fg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:691;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.timer{position:absolute;inset:0;display:grid;place-items:center;font:600 2.6rem 'Noto Serif',serif;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.btn{
+  cursor:pointer;border:0;padding:14px 34px;border-radius:999px;font:600 1rem 'Noto Sans',sans-serif;
+  color:#1a1450;background:linear-gradient(90deg,#ffe3a3,#ffb4d1,#a9dcff,#ffe3a3);background-size:300% 100%;
+  animation:shine 6s linear infinite;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s;
+}
+.btn:hover{transform:scale(1.06)}
+
+/* WISHES */
+.wish-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.wish{
+  position:relative;padding:26px 22px 22px;border-radius:24px;overflow:hidden;
+  background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(14px);
+  opacity:0;transform:translateY(30px) scale(.97);transition:all .8s ease;
+}
+.wish.show{opacity:1;transform:none}
+.wish::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,var(--c),transparent 40%);opacity:.18;animation:spin 10s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wish>*{position:relative}
+.wish .nm{font-weight:700;color:var(--c);letter-spacing:.06em;font-size:.9rem;margin-bottom:8px}
+.wish p{font-family:'Noto Serif',serif;font-size:1.05rem}
+
+/* FINALE */
+.finale{text-align:center;padding:90px 22px 60px}
+.finale .big{
+  font-family:'Noto Serif',serif;font-size:clamp(1.6rem,4.6vw,2.9rem);font-weight:700;line-height:1.25;
+  background:linear-gradient(90deg,#fff,#ffd8a8,#ff9ec4,#9fd8ff,#fff);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite;
+}
+.finale p{margin:26px auto 0;max-width:760px;font-size:1.2rem;color:var(--muted);font-family:'Noto Serif',serif}
+.curtain-btn{margin-top:40px}
+footer{text-align:center;padding:30px 20px 60px;color:var(--muted);font-size:.85rem}
+
+/* CURTAIN */
+.curtain{position:fixed;inset:0;z-index:100;display:flex;pointer-events:none}
+.curtain div{flex:1;background:linear-gradient(180deg,#5a0f2e,#2b0818);transition:transform 2.4s cubic-bezier(.7,0,.3,1);box-shadow:inset 0 0 80px rgba(0,0,0,.6)}
+.curtain .l{transform:translateX(-101%)}
+.curtain .r{transform:translateX(101%)}
+.curtain.closed{pointer-events:auto}
+.curtain.closed .l,.curtain.closed .r{transform:none}
+.curtain .msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:italic 1.6rem 'Noto Serif',serif;color:#ffe3a3;opacity:0;transition:opacity 1.4s 1.6s;padding:20px}
+.curtain.closed .msg{opacity:1}
+.curtain .back{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity 1s 3s}
+.curtain.closed .back{opacity:1}
+
+@media(max-width:600px){
+  .line{flex-direction:column;gap:6px}
+  .line .who{align-self:flex-start;min-width:0}
+  .card{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="wind" id="wind"></div>
+<canvas id="snow"></canvas>
+
+<header class="hero">
+  <span class="badge">Тәуелсіздік күні · 16 желтоқсан</span>
+  <h1>Желтоқсан<br>желі</h1>
+  <p class="sub">Көтеріліс, мұң, қайғы — және болашаққа деген үміт туралы сахналық көрініс</p>
+  <div class="date-line">1986 · ЕСКЕ АЛАМЫЗ · ҰМЫТПАЙМЫЗ</div>
+  <div class="scroll"></div>
+</header>
+
+<main>
+  <section id="cast">
+    <div class="wrap">
+      <div class="sec-kicker">Қойылым</div>
+      <h2 class="sec-title">Орын мен кейіпкерлер</h2>
+      <span class="ornament"></span>
+      <div class="card">
+        <p class="place"><b>Орын:</b> Сынып. Терезеден жел ұлып тұр.</p>
+        <div class="cast-grid">
+          <h3>Қыздар</h3>
+          <div class="person" style="color:#ff9ec4"><span></span><b style="color:#fff">Ару</b></div>
+          <div class="person" style="color:#ffd27a"><span></span><b style="color:#fff">Ая</b></div>
+          <div class="person" style="color:#b9a8ff"><span></span><b style="color:#fff">Дана</b></div>
+          <div class="person" style="color:#7fe3c4"><span></span><b style="color:#fff">Інкәр</b></div>
+          <h3>Ұлдар</h3>
+          <div class="person" style="color:#7cc8ff"><span></span><b style="color:#fff">Әлихан</b></div>
+          <div class="person" style="color:#ff9b7a"><span></span><b style="color:#fff">Мирас</b></div>
+          <div class="person" style="color:#c6e86b"><span></span><b style="color:#fff">Нұрасыл</b></div>
+          <div class="person" style="color:#f58df0"><span></span><b style="color:#fff">Санжар</b></div>
+          <div class="person" style="color:#ffe27a"><span></span><b style="color:#fff">Тимур</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <span class="lbl">Репетиция режимі — рөліңді таңда:</span>
+  </div>
+
+  <section id="play">
+    <div class="wrap" id="script"></div>
+  </section>
+
+  <section id="silence">
+    <div class="wrap silence">
+      <div class="sec-kicker">Ескерткішке тағзым</div>
+      <h2 class="sec-title">Бір минут үнсіздік</h2>
+      <span class="ornament"></span>
+      <div class="card">
+        <p style="color:var(--muted);font-family:'Noto Serif',serif;font-style:italic;font-size:1.1rem">Көзімізді жұмып, олар үшін бір минут үнсіз тұрайық. Желдің дауысы ғана естіледі.</p>
+        <div class="orb-wrap">
+          <div class="orb"></div>
+          <svg class="ring" viewBox="0 0 240 240"><circle class="bg" cx="120" cy="120" r="110"/><circle class="fg" id="fg" cx="120" cy="120" r="110"/></svg>
+          <div class="timer" id="timer">1:00</div>
+        </div>
+        <button class="btn" id="startBtn">Бастау</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="wishes">
+    <div class="wrap">
+      <div class="sec-kicker">Жүректен шыққан сөз</div>
+      <h2 class="sec-title">Тілектер</h2>
+      <span class="ornament"></span>
+      <div class="wish-grid" id="wishGrid"></div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <div class="big">Желтоқсан желі, біз ұмытпаймыз!</div>
+      <p>Мұңды еске аламыз, қайғыны жүректе сақтаймыз, бірақ болашаққа үмітпен қараймыз!</p>
+      <p style="font-size:1rem;color:var(--accent)">(Шымылдық баяу жабылады.)</p>
+      <button class="btn curtain-btn" id="curtainBtn">Шымылдықты жабу</button>
+    </div>
+  </section>
+</main>
+
+<footer>Тәуелсіздік күніне арналған сахналық көрініс · Желтоқсан 1986 — біз ұмытпаймыз</footer>
+
+<div class="curtain" id="curtain">
+  <div class="l"></div><div class="r"></div>
+  <div class="msg">Ұмытпаймыз.<br>Үмітпен қараймыз.</div>
+  <button class="btn back" id="reopen">Қайта ашу</button>
+</div>
+
+<script>
+const C = {
+  "Ару":"#ff9ec4","Ая":"#ffd27a","Дана":"#b9a8ff","Інкәр":"#7fe3c4",
+  "Әлихан":"#7cc8ff","Мирас":"#ff9b7a","Нұрасыл":"#c6e86b","Санжар":"#f58df0","Тимур":"#ffe27a",
+  "Барлығы бірге":"#ffffff"
+};
+
+const scenes = [
+ {t:"Жел ұлиды", items:[
+  ["Ару","Тыңдаңдаршы... Бүгін жел ерекше ұлып тұр."],
+  ["Әлихан","Бұл жай жел емес. Бұл — Желтоқсанның желі."],
+  ["Ая","Неге олай дейсің?"],
+  ["Әлихан","Әкем айтатын: «Желтоқсан желі соққанда, өткенді ұмытпа» дейтін."],
+  ["Мирас","Өткен деген не?"],
+  ["Дана","Желтоқсан көтерілісі ғой. 1986 жыл."],
+  ["Нұрасыл","Біздің аға-әпкелеріміз алаңға шыққан жыл."],
+  ["Інкәр","Олар не үшін шықты?"],
+  ["Санжар","Олар әділдік үшін шықты. Өз жерін, өз тілін қорғау үшін."],
+  ["Тимур","Олар өте жас болған. Біз сияқты."]
+ ]},
+ {t:"Жел де жылаған күн", items:[
+  ["Ару","Олар қорықпаған ба?"],
+  ["Ая","Қорыққан шығар. Бірақ шындықты айтудан қорықпаған."],
+  ["Әлихан","Менің атам айтатын: «Сол күні жел де жылаған» дейтін."],
+  ["Мирас","Жел неге жылайды?"],
+  ["Әлихан","Себебі жас балалар суықта, қарда қалды."],
+  ["Дана","Олардың көбісі үйіне қайта оралмады..."],
+  ["Нұрасыл","Оларды ұрып, қамаған."],
+  ["Інкәр","Олардың аналары қанша жылаған десеңші."],
+  ["Санжар","Бұл — үлкен мұң. Үлкен қайғы."]
+ ]},
+ {t:"Әжемнің көз жасы", items:[
+  ["Тимур","Мен кеше әжемнен сұрадым. Әжем үндемей қалды. Сосын жылап жіберді."],
+  ["Ару","Неге?"],
+  ["Тимур","Оның ағасы сол Желтоқсанда болған екен. Содан кейін оқудан шығарылып, алысқа кеткен."],
+  ["Ая","Қандай өкінішті..."],
+  ["Әлихан","Бірақ әжем айтты: «Олар бекер шықпады. Олардың арқасында біз бүгін өз тілімізде сөйлеп отырмыз» деді."],
+  ["Мирас","Иә. Олардың қайғысы — біздің бүгінгі бақытымыз."],
+  ["Дана","Сондықтан біз оларды ұмытпауымыз керек."]
+ ]},
+ {t:"Жел бізге не айтады?", items:[
+  ["Нұрасыл","Желтоқсан желі бізге не айтып тұр?"],
+  ["Інкәр","«Ұмытпаңдар» деп айтып тұр."],
+  ["Санжар","«Қайғыны ұмытпаңдар, бірақ өшпенділік сақтамаңдар» деп айтып тұр."],
+  ["Ару","«Тату болыңдар» деп айтып тұр."],
+  ["Тимур","Көзімізді жұмып, олар үшін бір минут үнсіз тұрайықшы."],
+  ["__","(Бәрі үнсіз тұрады. Желдің дауысы ғана естіледі.)"]
+ ]}
+];
+
+const wishes = [
+ ["Ару","Менің тілегім — ешқашан соғыс болмаса екен."],
+ ["Әлихан","Менің тілегім — Желтоқсанда кеткендердің жаны жәннатта болса екен."],
+ ["Ая","Менің тілегім — аналарымыз енді жыламаса екен."],
+ ["Мирас","Менің тілегім — еліміз тыныш болса екен."],
+ ["Дана","Менің тілегім — шындық әрқашан жеңсе екен."],
+ ["Нұрасыл","Менің тілегім — біз батыл, бірақ мейірімді болсақ екен."],
+ ["Санжар","Менің тілегім — жеріміз аман, аспанымыз ашық болса екен."],
+ ["Інкәр","Менің тілегім — бұл мұң қайталанбаса екен."],
+ ["Тимур","Менің тілегім — Желтоқсан желі енді тек жақсы хабар әкелсе екен."]
+];
+
+// build script
+const script = document.getElementById('script');
+let html = '';
+scenes.forEach((s,i)=>{
+  html += `<div class="scene-head"><div class="num">0${i+1}</div><h3>${s.t}</h3><span class="ornament" style="margin-bottom:10px"></span></div>`;
+  s.items.forEach(([who,txt])=>{
+    if(who==="__") html += `<div class="stage">${txt}</div>`;
+    else html += `<div class="line" data-who="${who}" style="--c:${C[who]}"><div class="who">${who}</div><div class="says">${txt}</div></div>`;
+  });
+});
+script.innerHTML = html;
+
+// wishes
+document.getElementById('wishGrid').innerHTML = wishes.map(([n,t])=>
+  `<div class="wish" data-who="${n}" style="--c:${C[n]}"><div class="nm">${n.toUpperCase()}</div><p>${t}</p></div>`).join('');
+
+// rehearsal toolbar
+const tb = document.getElementById('toolbar');
+const names = Object.keys(C).filter(n=>n!=="Барлығы бірге");
+names.forEach(n=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=n;
+  b.onclick=()=>{
+    const on=b.classList.contains('on');
+    tb.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.line').forEach(l=>l.classList.remove('mine'));
+    if(on){document.body.classList.remove('rehearse');return}
+    b.classList.add('on');document.body.classList.add('rehearse');
+    document.querySelectorAll(`.line[data-who="${n}"]`).forEach(l=>l.classList.add('mine'));
+    document.querySelectorAll('.line').forEach(l=>l.classList.add('show'));
+  };
+  tb.appendChild(b);
+});
+
+// scroll reveal
+const io = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+}),{threshold:.15});
+document.querySelectorAll('.line,.stage,.wish').forEach(el=>io.observe(el));
+
+// wind streaks
+const wind=document.getElementById('wind');
+for(let i=0;i<14;i++){
+  const s=document.createElement('i');
+  s.style.top=Math.random()*100+'%';
+  s.style.width=(20+Math.random()*40)+'%';
+  s.style.animationDuration=(5+Math.random()*7)+'s';
+  s.style.animationDelay=(-Math.random()*10)+'s';
+  s.style.height=(1+Math.random()*2)+'px';
+  wind.appendChild(s);
+}
+
+// snow
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+let W,H,flakes=[];
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+resize();addEventListener('resize',resize);
+const N=Math.min(160,Math.floor(innerWidth/9));
+for(let i=0;i<N;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+.6,v:Math.random()*1+.4,d:Math.random()*Math.PI*2});
+let t=0;
+(function draw(){
+  cx.clearRect(0,0,W,H);t+=.01;
+  const gust=Math.sin(t*.6)*1.2+1.6;
+  flakes.forEach(f=>{
+    f.y+=f.v;f.x+=gust*(f.r/2.2)+Math.sin(t+f.d)*.4;
+    if(f.y>H+5){f.y=-5;f.x=Math.random()*W}
+    if(f.x>W+5)f.x=-5;
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);
+    cx.fillStyle=`rgba(255,255,255,${.35+f.r/5})`;cx.fill();
+  });
+  requestAnimationFrame(draw);
+})();
+
+// silence timer
+const fg=document.getElementById('fg'),tm=document.getElementById('timer'),sb=document.getElementById('startBtn');
+const LEN=2*Math.PI*110;fg.style.strokeDasharray=LEN;
+let timerId=null;
+sb.onclick=()=>{
+  if(timerId){clearInterval(timerId);timerId=null;sb.textContent='Бастау';tm.textContent='1:00';fg.style.strokeDashoffset=0;return}
+  let left=60;sb.textContent='Тоқтату';
+  const tick=()=>{
+    tm.textContent=`0:${String(left).padStart(2,'0')}`;
+    if(left===60)tm.textContent='1:00';
+    fg.style.strokeDashoffset=LEN*(1-left/60);
+    if(left<=0){clearInterval(timerId);timerId=null;tm.textContent='🕊';sb.textContent='Қайта бастау';return}
+    left--;
+  };
+  tick();timerId=setInterval(tick,1000);
+};
+
+// curtain
+const cu=document.getElementById('curtain');
+document.getElementById('curtainBtn').onclick=()=>cu.classList.add('closed');
+document.getElementById('reopen').onclick=()=>cu.classList.remove('closed');
+</script>
+</body>
+</html>
